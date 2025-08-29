@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마비노기 모바일 길드 보스 스케줄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #e1e8ed;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+
+        .boss-categories {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid #e1e8ed;
+            transition: all 0.3s ease;
+        }
+
+        .category.selected {
+            border-color: #2a5298;
+            background: rgba(42, 82, 152, 0.1);
+        }
+
+        .category h4 {
+            color: #2a5298;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .difficulty-btn {
+            display: inline-block;
+            background: #e1e8ed;
+            color: #555;
+            padding: 0.4rem 0.8rem;
+            margin: 0.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            border: none;
+        }
+
+        .difficulty-btn:hover {
+            background: #2a5298;
+            color: white;
+        }
+
+        .difficulty-btn.selected {
+            background: #2a5298;
+            color: white;
+        }
+
+        .party-member-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .party-member-input input {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .remove-member {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .remove-member:hover {
+            background: #c82333;
+        }
+
+        .add-member {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .add-member:hover {
+            background: #218838;
+            transform: translateY(-1px);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(42, 82, 152, 0.3);
+        }
+
+        .admin-section {
+            margin-top: 2rem;
+        }
+
+        .admin-login {
+            background: #333;
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .admin-login input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .admin-login input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .records-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .records-table.show {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #2a5298;
+            color: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .clear-data {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            float: right;
+            margin-bottom: 1rem;
+        }
+
+        .datetime-display {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .boss-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍗 너는치킨이왜좋은데 보스 체크 페이지</h1>
+            <p>1. 클리어 한 캐릭터 명으로 적어주세요.</p>
+        </div>
+
+        <div class="main-card">
+            <div class="success-message" id="successMessage">
+                ✅ 보스 클리어 기록이 성공적으로 등록되었습니다!
+            </div>
+
+            <form id="bossForm">
+                <div class="form-section">
+                    <h3>📅 클리어 시간</h3>
+                    <div class="form-group">
+                        <input type="datetime-local" id="clearTime" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>👹 보스 선택</h3>
+                    <div class="boss-categories">
+                        <div class="category" id="abyssCategory">
+                            <h4>어비스</h4>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="쉬움">쉬움</button>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="어려움">어려움</button>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="매우어려움">매우어려움</button>
+                            <br>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="지옥1">지옥1</button>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="지옥2">지옥2</button>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="지옥3">지옥3</button>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="지옥4">지옥4</button>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="지옥5">지옥5</button>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="지옥6">지옥6</button>
+                            <br>
+                            <button type="button" class="difficulty-btn" data-boss="어비스" data-difficulty="지옥7">지옥7</button>
+                        </div>
+
+                        <div class="category" id="raidCategory">
+                            <h4>레이드</h4>
+                            <div style="margin-bottom: 0.5rem;">
+                                <strong>서큐버스</strong><br>
+                                <button type="button" class="difficulty-btn" data-boss="서큐버스" data-difficulty="어려움">어려움</button>
+                            </div>
+                            <div>
+                                <strong>글라스기브넨</strong><br>
+                                <button type="button" class="difficulty-btn" data-boss="글라스기브넨" data-difficulty="보통">보통</button>
+                                <button type="button" class="difficulty-btn" data-boss="글라스기브넨" data-difficulty="어려움">어려움</button>
+                                <button type="button" class="difficulty-btn" data-boss="글라스기브넨" data-difficulty="매우어려움">매우어려움</button>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedBoss" required>
+                </div>
+
+                <div class="form-section">
+                    <h3>👥 파티원 정보</h3>
+                    <div id="partyMembers">
+                        <div class="party-member-input">
+                            <input type="text" placeholder="파티원 이름 입력" required>
+                        </div>
+                    </div>
+                    <button type="button" class="add-member" onclick="addMember()">+ 파티원 추가</button>
+                    <div class="form-group">
+                        <label>총 파티원 수: <span id="memberCount">1</span>명</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">📝 클리어 기록 등록</button>
+            </form>
+        </div>
+
+        <div class="admin-section">
+            <div class="admin-login">
+                <h3>🔐 관리자 모드</h3>
+                <div class="form-group">
+                    <input type="password" id="adminPassword" placeholder="관리자 비밀번호 입력" style="margin-bottom: 1rem;">
+                    <button type="button" onclick="toggleAdmin()" style="background: #ffc107; color: #333; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">기록 확인</button>
+                </div>
+            </div>
+
+            <div class="records-table" id="recordsTable">
+                <button class="clear-data" onclick="clearAllData()">🗑️ 모든 데이터 삭제</button>
+                <h3 style="color: #2a5298; margin-bottom: 1rem; clear: both;">📊 보스 클리어 기록</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>클리어 시간</th>
+                                <th>보스명</th>
+                                <th>파티원 수</th>
+                                <th>파티원 이름</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 1rem; text-align: center; color: #666;">
+                    총 <span id="totalRecords">0</span>건의 기록
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 데이터 저장소 (실제 환경에서는 데이터베이스 사용)
+        let bossRecords = [];
+        const adminPassword = "9a4d3125"; // 관리자 비밀번호
+
+        // 현재 시간으로 기본값 설정
+        document.getElementById('clearTime').value = new Date().toISOString().slice(0, 16);
+
+        // 보스/난이도 선택 처리
+        document.querySelectorAll('.difficulty-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 모든 버튼 선택 해제
+                document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('selected'));
+                document.querySelectorAll('.category').forEach(c => c.classList.remove('selected'));
+                
+                // 선택된 버튼 활성화
+                this.classList.add('selected');
+                this.closest('.category').classList.add('selected');
+                
+                // 선택된 보스 정보 저장
+                const boss = this.dataset.boss;
+                const difficulty = this.dataset.difficulty;
+                document.getElementById('selectedBoss').value = `${boss} - ${difficulty}`;
+            });
+        });
+
+        // 파티원 추가
+        function addMember() {
+            const container = document.getElementById('partyMembers');
+            const memberDiv = document.createElement('div');
+            memberDiv.className = 'party-member-input';
+            memberDiv.innerHTML = `
+                <input type="text" placeholder="파티원 이름 입력" required>
+                <button type="button" class="remove-member" onclick="removeMember(this)">❌</button>
+            `;
+            container.appendChild(memberDiv);
+            updateMemberCount();
+        }
+
+        // 파티원 제거
+        function removeMember(btn) {
+            const memberInputs = document.querySelectorAll('.party-member-input');
+            if (memberInputs.length > 1) {
+                btn.parentElement.remove();
+                updateMemberCount();
+            } else {
+                alert('최소 1명의 파티원은 필요합니다.');
+            }
+        }
+
+        // 파티원 수 업데이트
+        function updateMemberCount() {
+            const count = document.querySelectorAll('.party-member-input').length;
+            document.getElementById('memberCount').textContent = count;
+        }
+
+        // 폼 제출 처리
+        document.getElementById('bossForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const clearTime = document.getElementById('clearTime').value;
+            const selectedBoss = document.getElementById('selectedBoss').value;
+            const memberInputs = document.querySelectorAll('.party-member-input input');
+            
+            if (!selectedBoss) {
+                alert('보스를 선택해주세요.');
+                return;
+            }
+            
+            const members = [];
+            memberInputs.forEach(input => {
+                if (input.value.trim()) {
+                    members.push(input.value.trim());
+                }
+            });
+            
+            if (members.length === 0) {
+                alert('최소 1명의 파티원 이름을 입력해주세요.');
+                return;
+            }
+            
+            // 기록 저장
+            const record = {
+                clearTime: clearTime,
+                boss: selectedBoss,
+                memberCount: members.length,
+                members: members.join(', '),
+                timestamp: new Date().toISOString()
+            };
+            
+            bossRecords.unshift(record); // 최신 기록을 앞에 추가
+            
+            // 성공 메시지 표시
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+            
+            // 폼 초기화
+            this.reset();
+            document.getElementById('clearTime').value = new Date().toISOString().slice(0, 16);
+            document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('.category').forEach(c => c.classList.remove('selected'));
+            
+            // 파티원 입력 필드 초기화 (1개만 남기고 제거)
+            const partyContainer = document.getElementById('partyMembers');
+            partyContainer.innerHTML = `
+                <div class="party-member-input">
+                    <input type="text" placeholder="파티원 이름 입력" required>
+                </div>
+            `;
+            updateMemberCount();
+            
+            // 관리자 모드가 열려있으면 테이블 업데이트
+            if (document.getElementById('recordsTable').classList.contains('show')) {
+                updateRecordsTable();
+            }
+        });
+
+        // 관리자 모드 토글
+        function toggleAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            const table = document.getElementById('recordsTable');
+            
+            if (password === adminPassword) {
+                table.classList.add('show');
+                updateRecordsTable();
+                document.getElementById('adminPassword').value = '';
+            } else if (password) {
+                alert('잘못된 비밀번호입니다.');
+                document.getElementById('adminPassword').value = '';
+            } else {
+                table.classList.remove('show');
+            }
+        }
+
+        // 기록 테이블 업데이트
+        function updateRecordsTable() {
+            const tbody = document.getElementById('recordsBody');
+            const totalRecords = document.getElementById('totalRecords');
+            
+            tbody.innerHTML = '';
+            
+            bossRecords.forEach(record => {
+                const row = document.createElement('tr');
+                const clearDate = new Date(record.clearTime);
+                const formattedDate = clearDate.toLocaleString('ko-KR');
+                
+                row.innerHTML = `
+                    <td>
+                        <div>${formattedDate}</div>
+                        <div class="datetime-display">등록: ${new Date(record.timestamp).toLocaleString('ko-KR')}</div>
+                    </td>
+                    <td><strong>${record.boss}</strong></td>
+                    <td>${record.memberCount}명</td>
+                    <td>${record.members}</td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            totalRecords.textContent = bossRecords.length;
+            
+            if (bossRecords.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #999;">등록된 기록이 없습니다.</td></tr>';
+            }
+        }
+
+        // 모든 데이터 삭제
+        function clearAllData() {
+            if (confirm('모든 보스 클리어 기록을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) {
+                bossRecords.length = 0; // 배열 완전히 비우기
+                updateRecordsTable();
+                alert('모든 기록이 삭제되었습니다.');
+            }
+        }
+
+        // Enter 키로 관리자 모드 진입
+        document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                toggleAdmin();
+            }
+        });
+
+        // 초기 파티원 수 설정
+        updateMemberCount();
+    </script>
+</body>
+</html>
+                
